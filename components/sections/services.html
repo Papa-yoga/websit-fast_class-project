@@ -1,0 +1,221 @@
+<section id="services" class="services">
+    <div class="container">
+        <h2 class="section-title">معرض السيارات</h2>
+        <p class="section-subtitle">اكتشف تشكيلتنا الواسعة من السيارات الفاخرة والعائلية</p>
+        
+        <!-- نظام التصفية والبحث -->
+        <div class="cars-filter-system">
+            <div class="search-box">
+                <input type="text" id="carSearch" placeholder="ابحث عن سيارة، موديل، أو ماركة...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label>العلامة التجارية:</label>
+                    <select id="brandFilter" class="filter-select">
+                        <option value="all">جميع الماركات</option>
+                        <option value="toyota">تويوتا (Toyota)</option>
+                        <option value="hyundai">هيونداي (Hyundai)</option>
+                        <option value="mercedes">مرسيدس (Mercedes-Benz)</option>
+                        <option value="bmw">بي إم دبليو (BMW)</option>
+                        <option value="audi">أودي (Audi)</option>
+                        <option value="lamborghini">لامبورغيني (Lamborghini)</option>
+                        <option value="ferrari">فيراري (Ferrari)</option>
+                        <option value="porsche">بورش (Porsche)</option>
+                        <option value="nissan">نيسان (Nissan)</option>
+                        <option value="mitsubishi">ميتسوبيشي (Mitsubishi)</option>
+                        <option value="lexus">لكزس (Lexus)</option>
+                        <option value="range rover">رينج روفر (Range Rover)</option>
+                        <option value="land rover">لاند روفر (Land Rover)</option>
+                        <option value="tesla">تسلا (Tesla)</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>نوع السيارة:</label>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="all">جميع الأنواع</option>
+                        <option value="sedan">سيدان</option>
+                        <option value="suv">دفع رباعي</option>
+                        <option value="electric">كهربائية</option>
+                        <option value="sports">رياضية</option>
+                        <option value="family">عائلية</option>
+                        <option value="truck">شاحنات صغيرة</option>
+                        <option value="luxury">فاخرة</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>السعر:</label>
+                    <select id="priceFilter" class="filter-select">
+                        <option value="all">جميع الأسعار</option>
+                        <option value="0-20000">إلى 20,000 ر.ع</option>
+                        <option value="20000-40000">20,000 - 40,000 ر.ع</option>
+                        <option value="40000-60000">40,000 - 60,000 ر.ع</option>
+                        <option value="60000-100000">60,000 - 100,000 ر.ع</option>
+                        <option value="100000+">أكثر من 100,000 ر.ع</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>الموديل:</label>
+                    <select id="yearFilter" class="filter-select">
+                        <option value="all">جميع الموديلات</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019-2015">2015-2019</option>
+                        <option value="2014-2010">2010-2014</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button id="resetFilters" class="btn btn-secondary">إعادة التعيين</button>
+                <button id="customOrder" class="btn btn-primary">طلب سيارة مخصصة</button>
+            </div>
+        </div>
+
+        <!-- معرض السيارات -->
+        <div class="cars-grid" id="carsGrid">
+            <!-- سيتم ملؤه ديناميكياً بالJavaScript -->
+        </div>
+
+        <!-- نموذج طلب سيارة مخصصة -->
+        <div id="customOrderModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🚗 طلب سيارة مخصصة</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="customOrderForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customBrand">العلامة التجارية *</label>
+                                <select id="customBrand" name="brand" required>
+                                    <option value="">اختر العلامة التجارية</option>
+                                    <option value="toyota">تويوتا (Toyota)</option>
+                                    <option value="mercedes">مرسيدس (Mercedes-Benz)</option>
+                                    <option value="bmw">بي إم دبليو (BMW)</option>
+                                    <option value="audi">أودي (Audi)</option>
+                                    <option value="lamborghini">لامبورغيني (Lamborghini)</option>
+                                    <option value="ferrari">فيراري (Ferrari)</option>
+                                    <option value="porsche">بورش (Porsche)</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customModel">الموديل *</label>
+                                <input type="text" id="customModel" name="model" placeholder="مثال: G63, Camry, X5" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customYear">سنة الموديل *</label>
+                                <select id="customYear" name="year" required>
+                                    <option value="">اختر السنة</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2015">2015</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customType">نوع السيارة *</label>
+                                <select id="customType" name="type" required>
+                                    <option value="">اختر النوع</option>
+                                    <option value="sedan">سيدان</option>
+                                    <option value="suv">دفع رباعي</option>
+                                    <option value="electric">كهربائية</option>
+                                    <option value="sports">رياضية</option>
+                                    <option value="family">عائلية</option>
+                                    <option value="truck">شاحنات صغيرة</option>
+                                    <option value="luxury">فاخرة</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customSpecs">المواصفات المطلوبة</label>
+                            <div class="specs-grid">
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="full-option"> كامل المواصفات
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="leather"> مقاعد جلدية
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="sunroof"> فتحة سقف
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="camera"> كاميرا خلفية
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="navigation"> نظام ملاحة
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="premium-sound"> نظام صوت متميز
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customBudget">الميزانية المتوقعة (ريال عماني)</label>
+                            <input type="number" id="customBudget" name="budget" placeholder="أدخل الميزانية المتوقعة">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerName">اسمك الكامل *</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerPhone">رقم الهاتف *</label>
+                                <input type="tel" id="customerPhone" name="phone" placeholder="+968" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customerEmail">البريد الإلكتروني</label>
+                                <input type="email" id="customerEmail" name="email" placeholder="example@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerNotes">ملاحظات إضافية</label>
+                            <textarea id="customerNotes" name="notes" placeholder="أي مواصفات إضافية أو تفاصيل تريد إضافتها..." rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-notice">
+                            <div class="notice-box">
+                                <i class="fas fa-info-circle"></i>
+                                <p>
+                                    <strong>ملاحظة هامة:</strong> طلبات السيارات المخصصة تتطلب دفع <strong>50%</strong> من قيمة السيارة 
+                                    كمقدم. بعد قبول الطلب، يمكنك استكمال المبلغ المتبقي نقداً أو عبر التمويل.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+                            <button type="button" class="btn btn-secondary" id="cancelCustomOrder">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

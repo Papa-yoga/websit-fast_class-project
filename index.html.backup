@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FAST CLASS CARS - النخبة في عالم السيارات الفاخرة في سلطنة عمان">
+    <title>FAST CLASS CARS - النخبة في عالم السيارات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div id="loading" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>جاري التحميل...</p>
+    </div>
+
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-image">
+                <img src="" alt="شعار FAST CLASS CARS" id="siteLogo">
+            </div>
+            <div class="logo-content">
+                <h1>FAST CLASS</h1>
+                <span>CARS</span>
+            </div>
+        </a>
+
+        <i class='fas fa-bars' id="menu-icon"></i>
+
+        <ul class="navbar">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">السيارات</a></li>
+            <li><a href="#financing">التمويل</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#reviews">التقييمات</a></li>
+        </ul>
+
+        <div class="header-btn">
+            <a href="#" class="sign-up">تسجيل</a>
+            <a href="#" class="sign-in">دخول</a>
+        </div>
+    </header>
+
+    <!-- باقي محتوى index.html من الكود السابق -->
+    <!-- ... -->
+</body>
+</html>

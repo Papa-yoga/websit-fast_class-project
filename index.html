@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FAST CLASS CARS - النخبة في عالم السيارات الفاخرة في سلطنة عمان">
+    <title>FAST CLASS CARS - النخبة في عالم السيارات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="loading" class="loading-screen">
+    <div class="loading-spinner"></div>
+    <p>جاري التحميل...</p>
+</div>
+<header>
+    <a href="#" class="logo">
+        <div class="logo-image">
+            <img src="" alt="شعار FAST CLASS CARS" id="siteLogo">
+        </div>
+        <div class="logo-content">
+            <h1>FAST CLASS</h1>
+            <span>CARS</span>
+        </div>
+    </a>
+
+    <i class='fas fa-bars' id="menu-icon"></i>
+
+    <ul class="navbar">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#services">السيارات</a></li>
+        <li><a href="#financing">التمويل</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#reviews">التقييمات</a></li>
+        <li><a href="admin.html" class="admin-link">لوحة الإدارة</a></li>
+    </ul>
+
+    <div class="header-btn">
+        <a href="#" class="sign-up">تسجيل</a>
+        <a href="#" class="sign-in">دخول</a>
+    </div>
+</header>
+<main>
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>النخبة في عالم السيارات الفاخرة</h1>
+            <p>اكتشف تشكيلتنا الحصرية من أحدث السيارات الفاخرة في سلطنة عمان</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">استعرض السيارات</a>
+                <a href="#about" class="btn btn-secondary">تعرف علينا</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <h3>150+</h3>
+                <p>سيارة مباعة</p>
+            </div>
+            <div class="stat">
+                <h3>50+</h3>
+                <p>ماركة عالمية</p>
+            </div>
+            <div class="stat">
+                <h3>5+</h3>
+                <p>سنوات خبرة</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="services" class="services">
+    <div class="container">
+        <h2 class="section-title">معرض السيارات</h2>
+        <p class="section-subtitle">اكتشف تشكيلتنا الواسعة من السيارات الفاخرة والعائلية</p>
+        
+        <!-- نظام التصفية والبحث -->
+        <div class="cars-filter-system">
+            <div class="search-box">
+                <input type="text" id="carSearch" placeholder="ابحث عن سيارة، موديل، أو ماركة...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label>العلامة التجارية:</label>
+                    <select id="brandFilter" class="filter-select">
+                        <option value="all">جميع الماركات</option>
+                        <option value="toyota">تويوتا (Toyota)</option>
+                        <option value="hyundai">هيونداي (Hyundai)</option>
+                        <option value="mercedes">مرسيدس (Mercedes-Benz)</option>
+                        <option value="bmw">بي إم دبليو (BMW)</option>
+                        <option value="audi">أودي (Audi)</option>
+                        <option value="lamborghini">لامبورغيني (Lamborghini)</option>
+                        <option value="ferrari">فيراري (Ferrari)</option>
+                        <option value="porsche">بورش (Porsche)</option>
+                        <option value="nissan">نيسان (Nissan)</option>
+                        <option value="mitsubishi">ميتسوبيشي (Mitsubishi)</option>
+                        <option value="lexus">لكزس (Lexus)</option>
+                        <option value="range rover">رينج روفر (Range Rover)</option>
+                        <option value="land rover">لاند روفر (Land Rover)</option>
+                        <option value="tesla">تسلا (Tesla)</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>نوع السيارة:</label>
+                    <select id="typeFilter" class="filter-select">
+                        <option value="all">جميع الأنواع</option>
+                        <option value="sedan">سيدان</option>
+                        <option value="suv">دفع رباعي</option>
+                        <option value="electric">كهربائية</option>
+                        <option value="sports">رياضية</option>
+                        <option value="family">عائلية</option>
+                        <option value="truck">شاحنات صغيرة</option>
+                        <option value="luxury">فاخرة</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>السعر:</label>
+                    <select id="priceFilter" class="filter-select">
+                        <option value="all">جميع الأسعار</option>
+                        <option value="0-20000">إلى 20,000 ر.ع</option>
+                        <option value="20000-40000">20,000 - 40,000 ر.ع</option>
+                        <option value="40000-60000">40,000 - 60,000 ر.ع</option>
+                        <option value="60000-100000">60,000 - 100,000 ر.ع</option>
+                        <option value="100000+">أكثر من 100,000 ر.ع</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>الموديل:</label>
+                    <select id="yearFilter" class="filter-select">
+                        <option value="all">جميع الموديلات</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019-2015">2015-2019</option>
+                        <option value="2014-2010">2010-2014</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button id="resetFilters" class="btn btn-secondary">إعادة التعيين</button>
+                <button id="customOrder" class="btn btn-primary">طلب سيارة مخصصة</button>
+            </div>
+        </div>
+
+        <!-- معرض السيارات -->
+        <div class="cars-grid" id="carsGrid">
+            <!-- سيتم ملؤه ديناميكياً بالJavaScript -->
+        </div>
+
+        <!-- نموذج طلب سيارة مخصصة -->
+        <div id="customOrderModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🚗 طلب سيارة مخصصة</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="customOrderForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customBrand">العلامة التجارية *</label>
+                                <select id="customBrand" name="brand" required>
+                                    <option value="">اختر العلامة التجارية</option>
+                                    <option value="toyota">تويوتا (Toyota)</option>
+                                    <option value="mercedes">مرسيدس (Mercedes-Benz)</option>
+                                    <option value="bmw">بي إم دبليو (BMW)</option>
+                                    <option value="audi">أودي (Audi)</option>
+                                    <option value="lamborghini">لامبورغيني (Lamborghini)</option>
+                                    <option value="ferrari">فيراري (Ferrari)</option>
+                                    <option value="porsche">بورش (Porsche)</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customModel">الموديل *</label>
+                                <input type="text" id="customModel" name="model" placeholder="مثال: G63, Camry, X5" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customYear">سنة الموديل *</label>
+                                <select id="customYear" name="year" required>
+                                    <option value="">اختر السنة</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2015">2015</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customType">نوع السيارة *</label>
+                                <select id="customType" name="type" required>
+                                    <option value="">اختر النوع</option>
+                                    <option value="sedan">سيدان</option>
+                                    <option value="suv">دفع رباعي</option>
+                                    <option value="electric">كهربائية</option>
+                                    <option value="sports">رياضية</option>
+                                    <option value="family">عائلية</option>
+                                    <option value="truck">شاحنات صغيرة</option>
+                                    <option value="luxury">فاخرة</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customSpecs">المواصفات المطلوبة</label>
+                            <div class="specs-grid">
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="full-option"> كامل المواصفات
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="leather"> مقاعد جلدية
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="sunroof"> فتحة سقف
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="camera"> كاميرا خلفية
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="navigation"> نظام ملاحة
+                                </label>
+                                <label class="spec-checkbox">
+                                    <input type="checkbox" name="specs" value="premium-sound"> نظام صوت متميز
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customBudget">الميزانية المتوقعة (ريال عماني)</label>
+                            <input type="number" id="customBudget" name="budget" placeholder="أدخل الميزانية المتوقعة">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerName">اسمك الكامل *</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerPhone">رقم الهاتف *</label>
+                                <input type="tel" id="customerPhone" name="phone" placeholder="+968" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customerEmail">البريد الإلكتروني</label>
+                                <input type="email" id="customerEmail" name="email" placeholder="example@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customerNotes">ملاحظات إضافية</label>
+                            <textarea id="customerNotes" name="notes" placeholder="أي مواصفات إضافية أو تفاصيل تريد إضافتها..." rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-notice">
+                            <div class="notice-box">
+                                <i class="fas fa-info-circle"></i>
+                                <p>
+                                    <strong>ملاحظة هامة:</strong> طلبات السيارات المخصصة تتطلب دفع <strong>50%</strong> من قيمة السيارة 
+                                    كمقدم. بعد قبول الطلب، يمكنك استكمال المبلغ المتبقي نقداً أو عبر التمويل.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+                            <button type="button" class="btn btn-secondary" id="cancelCustomOrder">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="financing" class="financing">
+    <div class="container">
+        <div class="financing-header">
+            <h2 class="section-title">حلول تمويل مرنة</h2>
+            <p class="section-subtitle">تمويل يصل إلى 12 سنة بنسب فائدة تبدأ من 3% إلى 20%</p>
+        </div>
+
+        <div class="financing-content">
+            <!-- حاسبة التمويل -->
+            <div class="calculator-container">
+                <h3>حاسبة التمويل الذكية</h3>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="carPrice">سعر السيارة (ريال عماني)</label>
+                        <input type="number" id="carPrice" placeholder="50000" min="1000" max="500000" value="50000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="downPayment">الدفعة الأولى</label>
+                        <div class="range-container">
+                            <input type="range" id="downPayment" min="0" max="90" value="20" class="slider">
+                            <span class="range-value"><span id="downPaymentValue">20</span>%</span>
+                        </div>
+                        <div class="range-labels">
+                            <span>0%</span>
+                            <span>90%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanTerm">فترة التمويل</label>
+                        <div class="range-container">
+                            <input type="range" id="loanTerm" min="1" max="12" value="5" class="slider">
+                            <span class="range-value"><span id="loanTermValue">5</span> سنوات</span>
+                        </div>
+                        <div class="range-labels">
+                            <span>1 سنة</span>
+                            <span>12 سنة</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">نسبة الفائدة السنوية</label>
+                        <div class="range-container">
+                            <input type="range" id="interestRate" min="3" max="20" value="7" step="0.5" class="slider">
+                            <span class="range-value"><span id="interestRateValue">7</span>%</span>
+                        </div>
+                        <div class="range-labels">
+                            <span>3%</span>
+                            <span>20%</span>
+                        </div>
+                    </div>
+
+                    <!-- اختيار البنك -->
+                    <div class="form-group">
+                        <label for="bankSelect">اختر البنك:</label>
+                        <select id="bankSelect" class="bank-select">
+                            <!-- سيتم ملؤه بالJavaScript -->
+                        </select>
+                    </div>
+                    <div class="bank-info">
+                        <p>البنك المحدد: <span id="selectedBank">بنك مسقط</span></p>
+                    </div>
+                </div>
+
+                <!-- نتائج الحساب -->
+                <div class="calculation-results">
+                    <div class="result-card">
+                        <h4>الدفعة الشهرية</h4>
+                        <div class="result-amount" id="monthlyPayment">0 ر.ع</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>إجمالي المبلغ الممول</h4>
+                        <div class="result-amount" id="totalLoan">0 ر.ع</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>إجمالي الفائدة</h4>
+                        <div class="result-amount" id="totalInterest">0 ر.ع</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>إجمالي المدفوع</h4>
+                        <div class="result-amount" id="totalPayment">0 ر.ع</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خيارات التمويل -->
+            <div class="financing-options">
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4>التمويل الشخصي</h4>
+                    <ul>
+                        <li>فترة تمويل حتى 12 سنة</li>
+                        <li>نسب فائدة تنافسية</li>
+                        <li>موافقة مبدئية خلال 24 ساعة</li>
+                        <li>مناسب للموظفين وأصحاب الأعمال</li>
+                    </ul>
+                    <button class="btn-apply" data-type="personal">تقديم طلب</button>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4>تمويل الشركات</h4>
+                    <ul>
+                        <li>حلول تمويل متكاملة للشركات</li>
+                        <li>برامج تمويل خاصة</li>
+                        <li>أسطول سيارات للشركات</li>
+                        <li>شروط مرنة للشركات المسجلة</li>
+                    </ul>
+                    <button class="btn-apply" data-type="corporate">تقديم طلب</button>
+                </div>
+
+                <div class="option-card highlighted">
+                    <div class="option-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h4>نظام المقايضة</h4>
+                    <ul>
+                        <li>استبدل سيارتك القديمة</li>
+                        <li>تقييم فوري لسيارتك</li>
+                        <li>خصم مباشر من سعر السيارة الجديدة</li>
+                        <li>شهادات فنية مجانية</li>
+                    </ul>
+                    <button class="btn-apply" data-type="exchange">طلب تقييم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="about" class="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2 class="section-title">من نحن</h2>
+                <p>FAST CLASS CARS - الوجهة المفضلة لعشاق السيارات الفاخرة في سلطنة عمان. نحن نقدم تشكيلة حصرية من أحدث الموديلات بأفضل الأسعار.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>سيارات فاخرة بأفضل الأسعار</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>خدمة ما بعد البيع متميزة</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>تمويل مرن وميسر</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check"></i>
+                        <span>ضمان على جميع السيارات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="reviews" class="reviews">
+    <div class="container">
+        <h2 class="section-title">آراء عملائنا</h2>
+        <p class="section-subtitle">ثقة عملائنا هي شهادتنا الحقيقية</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-text">
+                    <p>"أفضل تجربة شراء سيارة مررت بها، خدمة محترفة وسيارات بأعلى معايير الجودة"</p>
+                </div>
+                <div class="review-author">
+                    <h4>أحمد السليمي</h4>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-text">
+                    <p>"التمويل كان سلساً والخدمة ممتازة، أنصح الجميع بالتعامل مع FAST CLASS CARS"</p>
+                </div>
+                <div class="review-author">
+                    <h4>فاطمة البلوشية</h4>
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>FAST CLASS CARS</h3>
+                <p>النخبة في عالم السيارات الفاخرة في سلطنة عمان</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">السيارات</a></li>
+                    <li><a href="#financing">التمويل</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>اتصل بنا</h4>
+                <p><i class="fas fa-phone"></i> +968 1234 5678</p>
+                <p><i class="fas fa-envelope"></i> info@fastclasscars.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> مسقط، سلطنة عمان</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 FAST CLASS CARS. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+</footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

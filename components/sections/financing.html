@@ -1,0 +1,133 @@
+<section id="financing" class="financing">
+    <div class="container">
+        <div class="financing-header">
+            <h2 class="section-title">حلول تمويل مرنة</h2>
+            <p class="section-subtitle">تمويل يصل إلى 12 سنة بنسب فائدة تبدأ من 3% إلى 20%</p>
+        </div>
+
+        <div class="financing-content">
+            <!-- حاسبة التمويل -->
+            <div class="calculator-container">
+                <h3>حاسبة التمويل الذكية</h3>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="carPrice">سعر السيارة (ريال عماني)</label>
+                        <input type="number" id="carPrice" placeholder="50000" min="1000" max="500000" value="50000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="downPayment">الدفعة الأولى</label>
+                        <div class="range-container">
+                            <input type="range" id="downPayment" min="0" max="90" value="20" class="slider">
+                            <span class="range-value"><span id="downPaymentValue">20</span>%</span>
+                        </div>
+                        <div class="range-labels">
+                            <span>0%</span>
+                            <span>90%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanTerm">فترة التمويل</label>
+                        <div class="range-container">
+                            <input type="range" id="loanTerm" min="1" max="12" value="5" class="slider">
+                            <span class="range-value"><span id="loanTermValue">5</span> سنوات</span>
+                        </div>
+                        <div class="range-labels">
+                            <span>1 سنة</span>
+                            <span>12 سنة</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">نسبة الفائدة السنوية</label>
+                        <div class="range-container">
+                            <input type="range" id="interestRate" min="3" max="20" value="7" step="0.5" class="slider">
+                            <span class="range-value"><span id="interestRateValue">7</span>%</span>
+                        </div>
+                        <div class="range-labels">
+                            <span>3%</span>
+                            <span>20%</span>
+                        </div>
+                    </div>
+
+                    <!-- اختيار البنك -->
+                    <div class="form-group">
+                        <label for="bankSelect">اختر البنك:</label>
+                        <select id="bankSelect" class="bank-select">
+                            <!-- سيتم ملؤه بالJavaScript -->
+                        </select>
+                    </div>
+                    <div class="bank-info">
+                        <p>البنك المحدد: <span id="selectedBank">بنك مسقط</span></p>
+                    </div>
+                </div>
+
+                <!-- نتائج الحساب -->
+                <div class="calculation-results">
+                    <div class="result-card">
+                        <h4>الدفعة الشهرية</h4>
+                        <div class="result-amount" id="monthlyPayment">0 ر.ع</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>إجمالي المبلغ الممول</h4>
+                        <div class="result-amount" id="totalLoan">0 ر.ع</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>إجمالي الفائدة</h4>
+                        <div class="result-amount" id="totalInterest">0 ر.ع</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>إجمالي المدفوع</h4>
+                        <div class="result-amount" id="totalPayment">0 ر.ع</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خيارات التمويل -->
+            <div class="financing-options">
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4>التمويل الشخصي</h4>
+                    <ul>
+                        <li>فترة تمويل حتى 12 سنة</li>
+                        <li>نسب فائدة تنافسية</li>
+                        <li>موافقة مبدئية خلال 24 ساعة</li>
+                        <li>مناسب للموظفين وأصحاب الأعمال</li>
+                    </ul>
+                    <button class="btn-apply" data-type="personal">تقديم طلب</button>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4>تمويل الشركات</h4>
+                    <ul>
+                        <li>حلول تمويل متكاملة للشركات</li>
+                        <li>برامج تمويل خاصة</li>
+                        <li>أسطول سيارات للشركات</li>
+                        <li>شروط مرنة للشركات المسجلة</li>
+                    </ul>
+                    <button class="btn-apply" data-type="corporate">تقديم طلب</button>
+                </div>
+
+                <div class="option-card highlighted">
+                    <div class="option-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h4>نظام المقايضة</h4>
+                    <ul>
+                        <li>استبدل سيارتك القديمة</li>
+                        <li>تقييم فوري لسيارتك</li>
+                        <li>خصم مباشر من سعر السيارة الجديدة</li>
+                        <li>شهادات فنية مجانية</li>
+                    </ul>
+                    <button class="btn-apply" data-type="exchange">طلب تقييم</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
