@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastClass - Smart Management System</title>
+    
+    <!-- الخطوط الجميلة -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1E40AF;
+            --secondary: #3B82F6;
+            --accent: #F59E0B;
+            --gold: #D97706;
+            --light: #F8FAFC;
+            --dark: #1E293B;
+            --success: #10B981;
+            --error: #EF4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+        
+        .language-switcher {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 100;
+        }
+        
+        .lang-btn {
+            background: var(--light);
+            border: 2px solid #E2E8F0;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .lang-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .logo-section {
+            margin-bottom: 35px;
+            padding-top: 10px;
+        }
+        
+        .logo-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 46px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .sub-tagline {
+            font-size: 15px;
+            color: #64748B;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+        
+        .welcome-message {
+            background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+            padding: 20px;
+            border-radius: 16px;
+            margin: 25px 0;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .message-text {
+            font-size: 16px;
+            color: var(--dark);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .message-icon {
+            font-size: 20px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        .step {
+            display: none;
+            animation: slideInUp 0.6s ease-out;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .step-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+        
+        .step-description {
+            font-size: 17px;
+            color: #64748B;
+            margin-bottom: 35px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 28px;
+            text-align: left;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 18px 22px;
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: var(--light);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 14px;
+            font-size: 18px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+        }
+        
+        .btn-gold:hover {
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.3);
+        }
+        
+        .btn-accent {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+        }
+        
+        .btn-accent:hover {
+            box-shadow: 0 12px 30px rgba(239, 68, 68, 0.3);
+        }
+        
+        .message {
+            padding: 18px;
+            border-radius: 14px;
+            margin: 25px 0;
+            font-size: 16px;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+            border-left: 4px solid;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success { 
+            background: #F0FDF4; 
+            color: #166534; 
+            border-left-color: #22C55E; 
+        }
+        
+        .error { 
+            background: #FEF2F2; 
+            color: #991B1B; 
+            border-left-color: #EF4444; 
+        }
+        
+        .info { 
+            background: #EFF6FF; 
+            color: #1E40AF; 
+            border-left-color: #3B82F6; 
+        }
+        
+        .code-display {
+            background: linear-gradient(135deg, #F8FAFC, #F1F5F9);
+            padding: 25px;
+            border-radius: 14px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--primary);
+            border: 2px dashed #CBD5E0;
+            text-align: center;
+        }
+        
+        .feature-list {
+            text-align: left;
+            margin: 30px 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .feature-icon {
+            margin-right: 12px;
+            color: var(--accent);
+            font-size: 20px;
+            min-width: 24px;
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* التصميم للغة العربية */
+        [dir="rtl"] {
+            text-align: right;
+        }
+        
+        [dir="rtl"] .form-group {
+            text-align: right;
+        }
+        
+        [dir="rtl"] .feature-item {
+            text-align: right;
+            flex-direction: row-reverse;
+        }
+        
+        [dir="rtl"] .feature-icon {
+            margin-right: 0;
+            margin-left: 12px;
+        }
+        
+        [dir="rtl"] .message {
+            border-left: none;
+            border-right: 4px solid;
+        }
+        
+        [dir="rtl"] .welcome-message {
+            border-left: none;
+            border-right: 4px solid var(--primary);
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+                margin: 15px;
+            }
+            
+            .logo-text {
+                font-size: 38px;
+            }
+            
+            .step-title {
+                font-size: 28px;
+            }
+            
+            .language-switcher {
+                top: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer" dir="ltr">
+        <div class="language-switcher">
+            <button class="lang-btn" onclick="toggleLanguage()">AR 🇸🇦</button>
+        </div>
+        
+        <div class="logo-section">
+            <div class="logo-text" id="logoText">FastClass</div>
+            <div class="tagline" id="taglineText">Smart Management System</div>
+            <div class="sub-tagline" id="subTaglineText">Simple • Secure • Powerful</div>
+            
+            <div class="welcome-message">
+                <span class="message-icon" id="welcomeIcon">🌅</span>
+                <span class="message-text" id="welcomeMessage">Good morning! Ready to manage your content efficiently?</span>
+            </div>
+        </div>
+        
+        <div id="message" class="message"></div>
+        
+        <!-- Step 1: Verification Request -->
+        <div id="step1" class="step active">
+            <h3 class="step-title" id="step1Title">Master Admin Verification</h3>
+            <p class="step-description" id="step1Desc">A secure verification code will be sent to the master administrator for identity confirmation</p>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="feature-icon">🔐</span>
+                    <span id="feature1">Multi-layer secure verification system</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">👑</span>
+                    <span id="feature2">Multiple permission levels for managers</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🚗</span>
+                    <span id="feature3">Integrated content management dashboard</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-gold" onclick="requestVerification()" id="requestBtn">
+                Request Verification Code
+            </button>
+        </div>
+        
+        <!-- Step 2: Code Verification -->
+        <div id="step2" class="step">
+            <h3 class="step-title" id="step2Title">Enter Verification Code</h3>
+            <p class="step-description" id="step2Desc">Verification code has been sent to the registered email address</p>
+            
+            <div class="code-display" id="verificationCodeDisplay"></div>
+            
+            <div class="form-group">
+                <input type="text" id="verificationCode" placeholder="Enter the 6-digit code" maxlength="6" style="text-align: center; letter-spacing: 3px; font-size: 18px;">
+            </div>
+            
+            <button class="btn btn-accent" onclick="verifyMaster()" id="verifyBtn">
+                Verify & Continue
+            </button>
+        </div>
+        
+        <!-- Step 3: Register New Admin -->
+        <div id="step3" class="step">
+            <h3 class="step-title" id="step3Title">Register New Manager</h3>
+            <p class="step-description" id="step3Desc">Enter new manager details and set appropriate permission levels</p>
+            
+            <div class="form-group">
+                <input type="text" id="adminName" placeholder="Full manager name">
+            </div>
+            
+            <div class="form-group">
+                <input type="tel" id="adminPhone" placeholder="Phone number (will be used for login)">
+            </div>
+            
+            <div class="form-group">
+                <select id="adminPermissions">
+                    <option value="partial">Partial Permissions (View & Add content)</option>
+                    <option value="full">Full Permissions (All access rights)</option>
+                </select>
+            </div>
+            
+            <button class="btn" onclick="registerAdmin()" id="registerBtn">
+                Register Manager
+            </button>
+        </div>
+        
+        <!-- Step 4: Login -->
+        <div id="step4" class="step">
+            <h3 class="step-title" id="step4Title">Login to Dashboard</h3>
+            <p class="step-description" id="step4Desc">Enter your registered phone number to access the management dashboard</p>
+            
+            <div class="form-group">
+                <input type="tel" id="loginPhone" placeholder="Your registered phone number">
+            </div>
+            
+            <button class="btn btn-gold" onclick="loginAdmin()" id="loginBtn">
+                Access Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // نظام اللغات والترجمة
+        const translations = {
+            en: {
+                logoText: "FastClass",
+                tagline: "Smart Management System",
+                subTagline: "Simple • Secure • Powerful",
+                step1Title: "Master Admin Verification",
+                step1Desc: "A secure verification code will be sent to the master administrator for identity confirmation",
+                feature1: "Multi-layer secure verification system",
+                feature2: "Multiple permission levels for managers",
+                feature3: "Integrated content management dashboard",
+                requestBtn: "Request Verification Code",
+                step2Title: "Enter Verification Code",
+                step2Desc: "Verification code has been sent to the registered email address",
+                verifyBtn: "Verify & Continue",
+                step3Title: "Register New Manager",
+                step3Desc: "Enter new manager details and set appropriate permission levels",
+                registerBtn: "Register Manager",
+                step4Title: "Login to Dashboard",
+                step4Desc: "Enter your registered phone number to access the management dashboard",
+                loginBtn: "Access Dashboard",
+                langBtn: "AR 🇸🇦"
+            },
+            ar: {
+                logoText: "فاست كلاس",
+                tagline: "نظام الإدارة الذكي",
+                subTagline: "بسيط • آمن • متكامل",
+                step1Title: "التحقق من المدير الرئيسي",
+                step1Desc: "سيتم إرسال رمز تحقق آمن إلى المسؤول الرئيسي للتأكد من الهوية",
+                feature1: "نظام تحقق آمن متعدد الطبقات",
+                feature2: "مستويات صلاحيات متعددة للمدراء",
+                feature3: "لوحة تحكم متكاملة لإدارة المحتوى",
+                requestBtn: "طلب رمز التحقق",
+                step2Title: "أدخل رمز التحقق",
+                step2Desc: "تم إرسال رمز التحقق إلى البريد الإلكتروني المسجل",
+                verifyBtn: "تحقق ومتابعة",
+                step3Title: "تسجيل مدير جديد",
+                step3Desc: "أدخل بيانات المدير الجديد وحدد مستوى الصلاحيات المناسب",
+                registerBtn: "تسجيل المدير",
+                step4Title: "تسجيل الدخول للوحة التحكم",
+                step4Desc: "أدخل رقم الهاتف المسجل للوصول إلى لوحة التحكم",
+                loginBtn: "الدخول للوحة التحكم",
+                langBtn: "EN 🇺🇸"
+            }
+        };
+
+        // رسائل ترحيب حسب التوقيت
+        const welcomeMessages = {
+            en: {
+                morning: ["🌅 Good morning! Ready to manage your content efficiently?", "☀️ Rise and shine! Perfect time to organize your content", "🌞 Morning! Let's start managing with excellence"],
+                afternoon: ["🌤️ Good afternoon! Time to boost your productivity", "📊 Afternoon session! Ready to optimize your content?", "🚀 Productive afternoon ahead! Let's manage effectively"],
+                evening: ["🌙 Good evening! Perfect time for content management", "✨ Evening vibes! Let's organize your content smoothly", "🌟 Evening session! Time for efficient management"],
+                night: ["🌃 Late night? Perfect for focused content work", "🌌 Working late? Let's make it productive", "🌠 Night owl mode! Ready to manage your content?"]
+            },
+            ar: {
+                morning: ["🌅 صباح الخير! مستعد لإدارة محتواك بكفاءة؟", "☀️ استيقظ وانهض! الوقت المثالي لتنظيم محتواك", "🌞 صباحاً! لنبدأ الإدارة بتميز"],
+                afternoon: ["🌤️ مساء الخير! حان الوقت لتعزيز إنتاجيتك", "📊 جولة المساء! مستعد لتحسين محتواك؟", "🚀 أمامنا مساء منتج! لندير المحتوى بفعالية"],
+                evening: ["🌙 مساء الخير! الوقت المثالي لإدارة المحتوى", "✨ أجواء المساء! لنتنظم محتواك بسلاسة", "🌟 جولة المساء! وقت الإدارة الكفؤة"],
+                night: ["🌃 متأخر في الليل? مثالي للعمل المركز على المحتوى", "🌌 تعمل متأخراً? لنجعله منتجاً", "🌠 وضع بومة الليل! مستعد لإدارة محتواك؟"]
+            }
+        };
+
+        let currentLanguage = 'en';
+        let currentStep = 1;
+
+        // تحديث رسالة الترحيب حسب التوقيت
+        function updateWelcomeMessage() {
+            const now = new Date();
+            const hour = now.getHours();
+            const welcomeElement = document.getElementById('welcomeMessage');
+            const iconElement = document.getElementById('welcomeIcon');
+            
+            let timeOfDay, messages, icon;
+            
+            if (hour >= 5 && hour < 12) {
+                timeOfDay = 'morning';
+                icon = '🌅';
+            } else if (hour >= 12 && hour < 17) {
+                timeOfDay = 'afternoon';
+                icon = '🌤️';
+            } else if (hour >= 17 && hour < 22) {
+                timeOfDay = 'evening';
+                icon = '🌙';
+            } else {
+                timeOfDay = 'night';
+                icon = '🌃';
+            }
+            
+            messages = welcomeMessages[currentLanguage][timeOfDay];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            welcomeElement.textContent = randomMessage;
+            iconElement.textContent = icon;
+        }
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+            const container = document.getElementById('mainContainer');
+            const langBtn = document.querySelector('.lang-btn');
+            
+            // تغيير اتجاه الصفحة
+            container.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+            langBtn.textContent = translations[currentLanguage].langBtn;
+            
+            // تحديث جميع النصوص
+            updateTexts();
+            // تحديث رسالة الترحيب
+            updateWelcomeMessage();
+        }
+
+        function updateTexts() {
+            const t = translations[currentLanguage];
+            
+            document.getElementById('logoText').textContent = t.logoText;
+            document.getElementById('taglineText').textContent = t.tagline;
+            document.getElementById('subTaglineText').textContent = t.subTagline;
+            document.getElementById('step1Title').textContent = t.step1Title;
+            document.getElementById('step1Desc').textContent = t.step1Desc;
+            document.getElementById('feature1').textContent = t.feature1;
+            document.getElementById('feature2').textContent = t.feature2;
+            document.getElementById('feature3').textContent = t.feature3;
+            document.getElementById('requestBtn').textContent = t.requestBtn;
+            document.getElementById('step2Title').textContent = t.step2Title;
+            document.getElementById('step2Desc').textContent = t.step2Desc;
+            document.getElementById('verifyBtn').textContent = t.verifyBtn;
+            document.getElementById('step3Title').textContent = t.step3Title;
+            document.getElementById('step3Desc').textContent = t.step3Desc;
+            document.getElementById('registerBtn').textContent = t.registerBtn;
+            document.getElementById('step4Title').textContent = t.step4Title;
+            document.getElementById('step4Desc').textContent = t.step4Desc;
+            document.getElementById('loginBtn').textContent = t.loginBtn;
+            
+            // تحديث النصوص في الحقول
+            document.getElementById('verificationCode').placeholder = 
+                currentLanguage === 'ar' ? 'أدخل الرمز المكون من 6 أحرف' : 'Enter the 6-digit code';
+            document.getElementById('adminName').placeholder = 
+                currentLanguage === 'ar' ? 'الاسم الكامل للمدير' : 'Full manager name';
+            document.getElementById('adminPhone').placeholder = 
+                currentLanguage === 'ar' ? 'رقم الهاتف (سيستخدم لتسجيل الدخول)' : 'Phone number (will be used for login)';
+            document.getElementById('loginPhone').placeholder = 
+                currentLanguage === 'ar' ? 'رقم الهاتف المسجل' : 'Your registered phone number';
+        }
+
+        function showMessage(text, type = 'info') {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = `message ${type}`;
+            msg.style.display = 'block';
+            
+            // إخفاء الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 5000);
+        }
+        
+        function hideMessage() {
+            document.getElementById('message').style.display = 'none';
+        }
+        
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            currentStep = stepNumber;
+            hideMessage();
+        }
+        
+        async function requestVerification() {
+            showMessage(
+                currentLanguage === 'ar' ? 'جاري إرسال طلب التحقق...' : 'Sending verification request...', 
+                'info'
+            );
+            
+            try {
+                const response = await fetch('/api/request-verify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('verificationCodeDisplay').textContent = result.code;
+                    showStep(2);
+                    showMessage(
+                        currentLanguage === 'ar' ? 'تم إرسال رمز التحقق بنجاح' : 'Verification code sent successfully',
+                        'success'
+                    );
+                } else {
+                    showMessage(result.error, 'error');
+                }
+            } catch (error) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'خطأ في الاتصال بالخادم' : 'Connection error with server',
+                    'error'
+                );
+            }
+        }
+        
+        async function verifyMaster() {
+            const code = document.getElementById('verificationCode').value.trim();
+            
+            if (!code) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'يرجى إدخال رمز التحقق' : 'Please enter verification code',
+                    'error'
+                );
+                return;
+            }
+            
+            showMessage(
+                currentLanguage === 'ar' ? 'جاري التحقق...' : 'Verifying...',
+                'info'
+            );
+            
+            try {
+                const response = await fetch('/api/verify-master', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showStep(3);
+                    showMessage(
+                        currentLanguage === 'ar' ? 'تم التحقق بنجاح! يمكنك الآن إضافة مدراء' : 'Verification successful! You can now add managers',
+                        'success'
+                    );
+                } else {
+                    showMessage(result.error, 'error');
+                }
+            } catch (error) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'خطأ في الاتصال' : 'Connection error',
+                    'error'
+                );
+            }
+        }
+        
+        async function registerAdmin() {
+            const name = document.getElementById('adminName').value.trim();
+            const phone = document.getElementById('adminPhone').value.trim();
+            const permissions = document.getElementById('adminPermissions').value;
+            
+            if (!name || !phone) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'يرجى ملء جميع الحقول' : 'Please fill all fields',
+                    'error'
+                );
+                return;
+            }
+            
+            showMessage(
+                currentLanguage === 'ar' ? 'جاري تسجيل المدير...' : 'Registering manager...',
+                'info'
+            );
+            
+            try {
+                const response = await fetch('/api/register-admin', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, permissions })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showStep(4);
+                    document.getElementById('loginPhone').value = phone;
+                    showMessage(
+                        currentLanguage === 'ar' ? `تم تسجيل ${name} بنجاح!` : `${name} registered successfully!`,
+                        'success'
+                    );
+                } else {
+                    showMessage(result.error, 'error');
+                }
+            } catch (error) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'خطأ في الاتصال' : 'Connection error',
+                    'error'
+                );
+            }
+        }
+        
+        async function loginAdmin() {
+            const phone = document.getElementById('loginPhone').value.trim();
+            
+            if (!phone) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'يرجى إدخال رقم الهاتف' : 'Please enter phone number',
+                    'error'
+                );
+                return;
+            }
+            
+            showMessage(
+                currentLanguage === 'ar' ? 'جاري تسجيل الدخول...' : 'Logging in...',
+                'info'
+            );
+            
+            try {
+                const response = await fetch('/api/login-admin', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    localStorage.setItem('adminSession', result.session.id);
+                    localStorage.setItem('adminData', JSON.stringify(result.admin));
+                    showMessage(
+                        currentLanguage === 'ar' ? 'تم الدخول بنجاح! جاري التوجيه...' : 'Login successful! Redirecting...',
+                        'success'
+                    );
+                    
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    showMessage(result.error, 'error');
+                }
+            } catch (error) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'خطأ في الاتصال' : 'Connection error',
+                    'error'
+                );
+            }
+        }
+        
+        // تحقق تلقائي من الجلسة النشطة
+        window.addEventListener('load', () => {
+            const session = localStorage.getItem('adminSession');
+            if (session) {
+                showMessage(
+                    currentLanguage === 'ar' ? 'جلسة نشطة موجودة...' : 'Active session found...',
+                    'info'
+                );
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 1000);
+            }
+            
+            // تحديث رسالة الترحيب عند التحميل
+            updateWelcomeMessage();
+            
+            // تحديث رسالة الترحيب كل 30 دقيقة
+            setInterval(updateWelcomeMessage, 30 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>
